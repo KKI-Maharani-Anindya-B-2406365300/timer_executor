@@ -119,6 +119,8 @@ fn main() {
         println!("Maharani's Komputer: done!");
     });
 
+    println!("Maharani's Komputer: hey hey");
+
     drop(spawner);
 
     executor.run();
