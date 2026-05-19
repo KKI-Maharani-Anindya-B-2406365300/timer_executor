@@ -119,9 +119,19 @@ fn main() {
         println!("Maharani's Komputer: done!");
     });
 
-    println!("Maharani's Komputer: hey hey");
+    spawner.spawn(async {
+        println!("Maharani's Komputer: howdy2!");
+        TimerFuture::new(Duration::new(2, 0)).await;
+        println!("Maharani's Komputer: done2!");
+    });
 
-    drop(spawner);
+    spawner.spawn(async {
+        println!("Maharani's Komputer: howdy3!");
+        TimerFuture::new(Duration::new(2, 0)).await;
+        println!("Maharani's Komputer: done3!");
+    });
+
+    println!("Maharani's Komputer: hey hey");
 
     executor.run();
 }
